@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumierestory - Photography Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">Lumierestory</div>
+            <ul class="navbar-menu">
+                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#invitations" class="nav-link">Invitations</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div id="heroBackgroundA" class="hero-background-layer visible"></div>
+        <div id="heroBackgroundB" class="hero-background-layer"></div>
+        <div class="hero-overlay"></div>
+        <div id="heroContent" class="hero-content">
+            <h1 id="heroTitle" class="hero-title">Lumierestory</h1>
+            <p id="heroSubtitle" class="hero-subtitle">Capturing Moments, Creating Memories</p>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio-section">
+        <div class="container">
+            <h2 class="section-title">Portfolio</h2>
+            <div class="slider-container">
+                <button class="slider-btn prev" data-target="portfolioSlider">&#10094;</button>
+                <div id="portfolioSlider" class="horizontal-slider">
+                    <!-- Portfolio items will be injected here -->
+                </div>
+                <button class="slider-btn next" data-target="portfolioSlider">&#10095;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Invitations Section -->
+    <section id="invitations" class="invitations-section">
+        <div class="container">
+            <h2 class="section-title">Digital Invitations</h2>
+            <div class="slider-container">
+                <button class="slider-btn prev" data-target="invitationsSlider">&#10094;</button>
+                <div id="invitationsSlider" class="horizontal-slider">
+                    <!-- Invitation items will be injected here -->
+                </div>
+                <button class="slider-btn next" data-target="invitationsSlider">&#10095;</button>
+            </div>
+            <p class="view-more"><a href="https://invitation.lumierestory.id" target="_blank" rel="noopener noreferrer">View More</a></p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-container">
+                <div id="aboutProfile" class="about-profile">
+                    <img id="aboutImage" src="https://via.placeholder.com/300" alt="Profile" class="about-image">
+                    <h3 id="aboutName" class="about-name">Your Name</h3>
+                    <p id="aboutTitle" class="about-title">Photographer & Creator</p>
+                </div>
+                <div id="aboutContent" class="about-content">
+                    <p id="aboutBio" class="about-bio">Passionate about capturing beautiful moments and telling stories through photography.</p>
+                    <div id="aboutSocial" class="social-links">
+                        <!-- Social links will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Lumierestory. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

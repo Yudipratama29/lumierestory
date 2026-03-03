@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Lumierestory</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Admin Navigation -->
+    <nav class="admin-navbar">
+        <div class="admin-navbar-container">
+            <div class="admin-navbar-logo">Lumierestory Admin</div>
+            <ul class="admin-navbar-menu">
+                <li><a href="#portfolio-admin" class="admin-nav-link active">Portfolio</a></li>
+                <li><a href="#invitations-admin" class="admin-nav-link">Invitations</a></li>
+                <li><a href="#about-admin" class="admin-nav-link">About</a></li>
+                <li><a href="index.html" class="admin-nav-link front-link">Home</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Admin Container -->
+    <div class="admin-container">
+        <!-- Portfolio Management -->
+        <section id="portfolio-admin" class="admin-section active">
+            <h2 class="admin-section-title">Portfolio Management</h2>
+            
+            <!-- Add New Portfolio Item -->
+            <div class="admin-form-container">
+                <h3 class="admin-form-title">Add New Portfolio Item</h3>
+                <form id="portfolioForm" class="admin-form">
+                    <div class="form-group">
+                        <label for="portfolioInstagramUrl">Instagram Post URL:</label>
+                        <input type="text" id="portfolioInstagramUrl" placeholder="https://www.instagram.com/p/ABC123/" required>
+                        <small>Example: https://www.instagram.com/p/ABC123/</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="portfolioTitle">Title:</label>
+                        <input type="text" id="portfolioTitle" placeholder="Portfolio item title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="portfolioDescription">Description:</label>
+                        <textarea id="portfolioDescription" placeholder="Portfolio item description" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="admin-btn admin-btn-primary">Add Portfolio Item</button>
+                </form>
+            </div>
+
+            <!-- Portfolio Items List -->
+            <div class="admin-items-container">
+                <h3 class="admin-form-title">Portfolio Items</h3>
+                <div id="portfolioItemsList" class="admin-items-list">
+                    <!-- Portfolio items will be injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Invitations Management -->
+        <section id="invitations-admin" class="admin-section">
+            <h2 class="admin-section-title">Digital Invitations Management</h2>
+            
+            <!-- Add New Invitation -->
+            <div class="admin-form-container">
+                <h3 class="admin-form-title">Add New Invitation</h3>
+                <form id="invitationsForm" class="admin-form">
+                    <div class="form-group">
+                        <label for="invitationTitle">Title:</label>
+                        <input type="text" id="invitationTitle" placeholder="Invitation title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="invitationDescription">Description:</label>
+                        <textarea id="invitationDescription" placeholder="Invitation description" rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="invitationSampleUrl">Invitation Sample URL (preferred):</label>
+                        <input type="url" id="invitationSampleUrl" placeholder="https://example.com/your-invite">
+                        <small>Provide a direct link to the invitation sample. If left blank, you may upload a thumbnail image instead.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="invitationThumbnailUrl">Thumbnail Image URL (optional):</label>
+                        <input type="url" id="invitationThumbnailUrl" placeholder="https://example.com/thumbnail.jpg">
+                        <small>Optional direct URL to an image to use as thumbnail (used if no file uploaded).</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="invitationThumbnail">Thumbnail Image (optional):</label>
+                        <input type="file" id="invitationThumbnail" accept="image/*">
+                        <small>Optional fallback thumbnail image for invitation listings</small>
+                    </div>
+                    <button type="submit" class="admin-btn admin-btn-primary">Add Invitation</button>
+                </form>
+            </div>
+
+            <!-- Invitations Items List -->
+            <div class="admin-items-container">
+                <h3 class="admin-form-title">Invitations</h3>
+                <div id="invitationsItemsList" class="admin-items-list">
+                    <!-- Invitations items will be injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Management -->
+        <section id="about-admin" class="admin-section">
+            <h2 class="admin-section-title">About Me Management</h2>
+            
+            <!-- Edit About Information -->
+            <div class="admin-form-container">
+                <h3 class="admin-form-title">Edit Profile Information</h3>
+                <form id="aboutForm" class="admin-form">
+                    <div class="form-group">
+                        <label for="aboutNameInput">Name:</label>
+                        <input type="text" id="aboutNameInput" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="aboutTitleInput">Title/Profession:</label>
+                        <input type="text" id="aboutTitleInput" placeholder="Photographer & Creator" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="aboutImageInput">Profile Image:</label>
+                        <input type="file" id="aboutImageInput" accept="image/*">
+                        <small>Upload a new profile image (optional)</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="aboutBioInput">Bio:</label>
+                        <textarea id="aboutBioInput" placeholder="Your bio/description" rows="6" required></textarea>
+                    </div>
+                    <button type="submit" class="admin-btn admin-btn-primary">Update About Me</button>
+                </form>
+            </div>
+
+            <!-- Social Links Management -->
+            <div class="admin-form-container">
+                <h3 class="admin-form-title">Social Links</h3>
+                <div class="admin-social-form">
+                    <div class="form-group">
+                        <label for="instagramInput">Instagram:</label>
+                        <input type="url" id="instagramInput" placeholder="https://instagram.com/yourusername">
+                    </div>
+                    <div class="form-group">
+                        <label for="facebookInput">Facebook:</label>
+                        <input type="url" id="facebookInput" placeholder="https://facebook.com/yourusername">
+                    </div>
+                    <div class="form-group">
+                        <label for="twitterInput">Twitter:</label>
+                        <input type="url" id="twitterInput" placeholder="https://twitter.com/yourusername">
+                    </div>
+                    <div class="form-group">
+                        <label for="linkedinInput">LinkedIn:</label>
+                        <input type="url" id="linkedinInput" placeholder="https://linkedin.com/in/yourprofile">
+                    </div>
+                    <div class="form-group">
+                        <label for="emailInput">Email:</label>
+                        <input type="email" id="emailInput" placeholder="your@email.com">
+                    </div>
+                    <button type="button" class="admin-btn admin-btn-primary" onclick="updateSocialLinks()">Update Social Links</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>

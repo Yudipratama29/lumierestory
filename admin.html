@@ -10,6 +10,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body class="admin-body">
+    <script>
+        // Auth guard - verify login before loading page
+        if (!sessionStorage.getItem('lumiere_auth_token')) {
+            window.location.href = 'login.html';
+        }
+    </script>
     <!-- Admin Navigation -->
     <nav class="admin-navbar">
         <div class="admin-navbar-container">

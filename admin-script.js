@@ -2,8 +2,16 @@
 // ADMIN SCRIPT - Lumierestory
 // ============================================
 
+// Auth guard - verify login
+function checkAuthStatus() {
+    if (!sessionStorage.getItem('lumiere_auth_token')) {
+        window.location.href = 'login.html';
+    }
+}
+
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', function() {
+    checkAuthStatus();
     setupAdminNavigation();
     loadPortfolioAdmin();
     loadInvitationsAdmin();
@@ -16,8 +24,10 @@ document.addEventListener('DOMContentLoaded', function() {
 // ============================================
 
 function setupAdminNavigation() {
-    const navLinks = document.querySelectorAll('.admin-nav-link:not(.front-link)');
+    const navLinks = document.querySelectorAll('.admin-nav-link:not(.front-link):not(.logout-link)');
     const sections = document.querySelectorAll('.admin-section');
+    const frontLink = document.querySelector('.admin-nav-link.front-link');
+    const logoutBtn = document.querySelector('.admin-nav-link.logout-link');
 
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
@@ -44,9 +54,25 @@ function setupAdminNavigation() {
         navLinks[0].classList.add('active');
     }
 
-    // Ensure front-link text is 'Home'
-    const frontLink = document.querySelector('.admin-nav-link.front-link');
-    if (frontLink) frontLink.textContent = 'Home';
+    // Setup front link
+    if (frontLink) {
+        frontLink.textContent = 'Home';
+        frontLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = 'index.html';
+        });
+    }
+
+    // Setup logout link
+    if (logoutBtn) {
+        logoutBtn.textContent = 'Logout';
+        logoutBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                logout();
+            }
+        });
+    }
 }
 
 // ============================================
@@ -436,4 +462,15 @@ function escapeHtml(text) {
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
+}
+
+// ============================================
+// AUTH FUNCTIONS
+// ============================================
+
+function logout() {
+    // Clear auth session
+    sessionStorage.removeItem('lumiere_auth_token');
+    // Redirect to login
+    window.location.href = 'login.html';
 }
